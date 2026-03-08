@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remove Account - Guess The Spy</title>
+    <meta
+      name="description"
+      content="Account deletion instructions for the Guess The Spy app by Rudenua.dev."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://example.com/remove-account.html" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="privacy-page">
+    <div class="bg-scroll" aria-hidden="true"></div>
+    <div class="bg-gradient" aria-hidden="true"></div>
+    <img class="blob blob-1" src="./assets/images/blob.webp" alt="" aria-hidden="true" />
+    <img class="blob blob-2" src="./assets/images/blob_2.webp" alt="" aria-hidden="true" />
+    <img class="blob blob-3" src="./assets/images/blob_3.webp" alt="" aria-hidden="true" />
+
+    <header class="site-header">
+      <a class="brand" href="./index.html">Guess The Spy</a>
+      <nav>
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./privacy.html">Privacy</a>
+        <a class="nav-link" href="./remove-account.html">Remove Account</a>
+      </nav>
+    </header>
+
+    <main class="privacy-wrap">
+      <article class="privacy-card remove-account-card">
+        <h1>Remove Account</h1>
+        <p><strong>App:</strong> Guess The Spy</p>
+        <p><strong>Developer:</strong> Rudenua.dev</p>
+        <p><strong>Last updated:</strong> March 8, 2026</p>
+
+        <h2>How to Request Account Deletion</h2>
+        <ol>
+          <li>Enter the email address linked to your Guess The Spy account.</li>
+          <li>Tap the “Submit Request” button.</li>
+          <li>After that, our team will contact you to confirm account deletion.</li>
+        </ol>
+
+        <form id="remove-account-form" class="remove-account-form" novalidate>
+          <label for="account-email">Email for account deletion</label>
+          <input
+            id="account-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+          />
+          <button id="remove-account-submit" type="submit">
+            <span class="btn-text">Submit Request</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <p id="submit-status" class="small-note" aria-live="polite"></p>
+        </form>
+
+        <h2>What Data Is Deleted or Retained</h2>
+        <ul>
+          <li>
+            <strong>Deleted:</strong> account profile data, related identifiers, push tokens,
+            and support data that can be directly linked to the account.
+          </li>
+          <li>
+            <strong>May be retained:</strong> anonymized analytics and technical logs needed
+            for security, fraud prevention, and legal compliance.
+          </li>
+        </ul>
+
+        <h2>Retention Periods</h2>
+        <ul>
+          <li>Account data is deleted within 30 days after request confirmation.</li>
+          <li>Backups may be retained for up to 90 days, then automatically removed.</li>
+          <li>Some payment and legally required records may be retained up to 180 days.</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">© <span id="year"></span> Guess The Spy</footer>
+
+    <script src="./script.js"></script>
+    <script>
+      const form = document.getElementById("remove-account-form");
+      const emailInput = document.getElementById("account-email");
+      const submitButton = document.getElementById("remove-account-submit");
+      const status = document.getElementById("submit-status");
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      const isEmailValid = (value) => emailPattern.test(value.trim());
+
+      const updateButtonState = () => {
+        const valid = isEmailValid(emailInput.value);
+        submitButton.disabled = !valid;
+        emailInput.setAttribute("aria-invalid", valid ? "false" : "true");
+      };
+
+      updateButtonState();
+      emailInput?.addEventListener("input", () => {
+        status.textContent = "";
+        updateButtonState();
+      });
+
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!isEmailValid(emailInput.value)) {
+          status.textContent = "Please enter a valid email address.";
+          updateButtonState();
+          return;
+        }
+
+        submitButton.classList.add("is-loading");
+        submitButton.disabled = true;
+        status.textContent = "";
+
+        setTimeout(() => {
+          submitButton.classList.remove("is-loading");
+          status.textContent = "Request submitted successfully.";
+          emailInput.value = "";
+          updateButtonState();
+        }, 1600);
+      });
+    </script>
+  </body>
+</html>
